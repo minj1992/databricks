@@ -1,0 +1,27 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "vnet1Name": {
+            "value": "VNet-Primary"
+        },
+        "vnet1ResourceGroup": {
+            "value": "RG-Primary"
+        },
+        "vnet2Name": {
+            "value": "VNet-Secondary"
+        },
+        "vnet2ResourceGroup": {
+            "value": "RG-Secondary"
+        },
+        "location": {
+            "value": "eastus"
+        },
+        "peering1Name": {
+            "value": "PrimaryToSecondary"
+        },
+        "peering2Name": {
+            "value": "SecondaryToPrimary"
+        }
+    }
+}

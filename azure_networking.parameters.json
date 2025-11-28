@@ -1,0 +1,78 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "rgName": {
+            "value": "myResourceGroup"
+        },
+        "location": {
+            "value": "eastus"
+        },
+        "tags": {
+            "value": {
+                "application": "myApp",
+                "environment": "dev",
+                "owner": "team@example.com"
+            }
+        },
+        "vnetName": {
+            "value": "myVNet"
+        },
+        "addressSpace": {
+            "value": [
+                "10.0.0.0/16"
+            ]
+        },
+        "subnets": {
+            "value": [
+                {
+                    "name": "privateSubnet",
+                    "prefix": "10.0.1.0/24",
+                    "nsgName": "privateNSG"
+                },
+                {
+                    "name": "publicSubnet",
+                    "prefix": "10.0.2.0/24",
+                    "nsgName": "publicNSG"
+                },
+                {
+                    "name": "AzureBastionSubnet",
+                    "prefix": "10.0.3.0/27",
+                    "nsgName": "bastionNSG"
+                }
+            ]
+        },
+        "nsgs": {
+            "value": [
+                {
+                    "name": "privateNSG"
+                },
+                {
+                    "name": "publicNSG"
+                },
+                {
+                    "name": "bastionNSG"
+                }
+            ]
+        },
+        "bastionPublicIpName": {
+            "value": "bastionPublicIP"
+        },
+        "bastionHostName": {
+            "value": "bastionHost"
+        },
+        "privateEndpoints": {
+            "value": [
+                {
+                    "name": "storagePrivateEndpoint",
+                    "subnetName": "privateSubnet",
+                    "connectionName": "storageConnection",
+                    "serviceId": "/subscriptions/<subscription-id>/resourceGroups/myResourceGroup/providers/Microsoft.Storage/storageAccounts/myStorageAccount",
+                    "groupIds": [
+                        "blob"
+                    ]
+                }
+            ]
+        }
+    }
+}
